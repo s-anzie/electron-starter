@@ -1,0 +1,85 @@
+{
+  "name": "desktapp",
+  "version": "0.1.0",
+  "homepage": "https://github.com/haterb4/mega_store",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development concurrently -k \"cross-env BROWSER=none npm run next:dev\" \"npm run electron:dev\"",
+    "next:dev": "next dev",
+    "electron:dev": "npm run build:main && wait-on tcp:3000 && npm run electron",
+    "start": "cross-env NODE_ENV=production electron .",
+    "start:prod": "npm run build && npm run start",
+    "build": "npm run next:build && npm run build:main",
+    "dist": "npm run build && electron-builder",
+    "next:build": "next build",
+    "build:main": "tsc -p electron",
+    "prod-static": "npm run next:build && npm run build:main && electron .",
+    "electron": "electron .",
+    "next:start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@radix-ui/react-menubar": "^1.1.16",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "concurrently": "^9.2.0",
+    "cross-env": "^7.0.3",
+    "electron-is-dev": "^3.0.1",
+    "electron-serve": "^2.1.1",
+    "lucide-react": "^0.540.0",
+    "next": "15.4.3",
+    "next-themes": "^0.4.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.3.1",
+    "wait-on": "^8.0.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^37.2.4",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.3",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.3.7",
+    "typescript": "^5"
+  },
+  "author": "s-anzie",
+  "license": "MIT",
+  "description": "Application description go here",
+  "build": {
+    "appId": "com.anz.desktap",
+    "productName": "Desktapp",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "out/",
+        "to": "out"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "ANZIE <haterb2803@gmail.com>",
+      "synopsis": "Application Next.js + Electron",
+      "description": "Application desktop basée sur Electron et Next.js, packagée pour Linux"
+    }
+  }
+}
